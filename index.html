@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Robert Cooper — engineering leader focused on filtration technology, product development, validation, and commercialization.">
+  <meta name="theme-color" content="#111820">
+  <title>Robert Cooper | Engineering Leadership & Product Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111820;
+      --ink-2: #18232d;
+      --panel: #202d38;
+      --paper: #f2f3f1;
+      --white: #fff;
+      --muted: #aab5bc;
+      --text: #26333b;
+      --line: rgba(255,255,255,.14);
+      --line-dark: rgba(17,24,32,.14);
+      --accent: #c5e36b;
+      --accent-dark: #9fbd45;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--sans); color: var(--text); background: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+    .topbar { background: var(--ink); color: var(--white); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { display:flex; align-items:center; gap:12px; font-size:13px; font-weight:800; letter-spacing:.04em; }
+    .brand-mark { width:31px; height:31px; border:1px solid var(--accent); display:grid; place-items:center; color:var(--accent); font-family:var(--mono); font-size:11px; }
+    .nav-links { display:flex; gap:30px; align-items:center; color:#d5dce0; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-links a:hover, .footer-links a:hover { color:var(--accent); }
+    .nav-cta { padding:11px 15px; border:1px solid rgba(197,227,107,.65); color:var(--accent); font-size:10px; font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .hero { background:var(--ink); color:var(--white); position:relative; overflow:hidden; }
+    .hero:before { content:""; position:absolute; inset:0; opacity:.17; background-image:linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(90deg,black,transparent 85%); }
+    .hero-grid { position:relative; display:grid; grid-template-columns:1.04fr .96fr; min-height:610px; align-items:center; gap:55px; padding-top:64px; padding-bottom:70px; }
+    .eyebrow { color:var(--accent); display:flex; align-items:center; gap:12px; }
+    .eyebrow:before { content:""; width:28px; height:1px; background:var(--accent); }
+    h1 { font-size:clamp(44px,6.1vw,76px); line-height:1.02; letter-spacing:-.065em; margin:24px 0 22px; max-width:650px; }
+    h1 span { color:var(--accent); }
+    .hero-copy { max-width:570px; color:#c3cdd2; font-size:16px; line-height:1.85; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .button { display:inline-flex; align-items:center; gap:12px; padding:15px 19px; font-size:10px; font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase; font-weight:500; transition:.2s; }
+    .button-primary { background:var(--accent); color:var(--ink); }
+    .button-primary:hover { background:#d8f18a; transform:translateY(-2px); }
+    .button-ghost { border:1px solid rgba(255,255,255,.3); color:white; }
+    .button-ghost:hover { border-color:var(--accent); color:var(--accent); }
+    .hero-visual { position:relative; min-height:405px; background:linear-gradient(135deg,#40515c,#1d2b35 58%,#111820); overflow:hidden; border:1px solid rgba(255,255,255,.16); }
+    .hero-visual:before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(17,24,32,.05),rgba(17,24,32,.2)),url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=85") center/cover; opacity:.72; mix-blend-mode:screen; }
+    .hero-visual:after { content:""; position:absolute; inset:16px; border:1px solid rgba(255,255,255,.25); pointer-events:none; }
+    .visual-tag { position:absolute; z-index:1; left:28px; bottom:28px; padding:14px 16px; background:rgba(17,24,32,.88); border-left:2px solid var(--accent); }
+    .visual-tag strong { display:block; font-size:12px; color:white; margin-bottom:5px; }
+    .visual-tag span { color:#b9c4ca; font:10px var(--mono); letter-spacing:.08em; }
+    .visual-index { position:absolute; z-index:1; right:29px; top:28px; color:white; font:10px var(--mono); letter-spacing:.1em; }
+    .hero-foot { position:relative; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; padding:17px 0; color:#93a1aa; font:9px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .hero-foot span:last-child { color:var(--accent); }
+    .metrics { background:var(--accent); }
+    .metric-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+    .metric { padding:26px 24px 25px 0; border-right:1px solid rgba(17,24,32,.2); }
+    .metric:not(:first-child) { padding-left:25px; }
+    .metric:last-child { border:0; }
+    .metric strong { display:block; color:var(--ink); font-size:32px; line-height:1.1; letter-spacing:-.05em; }
+    .metric span { display:block; color:#39452a; font:9px var(--mono); letter-spacing:.09em; text-transform:uppercase; margin-top:8px; }
+    section { padding:100px 0; }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:42px; }
+    .section-kicker { color:#718087; }
+    h2 { color:var(--ink); font-size:clamp(34px,4vw,48px); line-height:1.08; letter-spacing:-.055em; margin:14px 0 0; }
+    .section-intro { max-width:430px; color:#66737a; font-size:13px; line-height:1.8; margin:0; }
+    .projects { background:var(--paper); }
+    .project-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .project-card { background:#fff; border:1px solid #e0e4e2; }
+    .project-image { height:235px; position:relative; overflow:hidden; background:#34444d; }
+    .project-image img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.65); transition:transform .5s; }
+    .project-card:hover .project-image img { transform:scale(1.04); }
+    .project-number { position:absolute; left:20px; top:20px; color:white; background:rgba(17,24,32,.86); padding:8px 10px; font:10px var(--mono); }
+    .project-body { padding:25px 27px 28px; }
+    .project-type { color:#829097; font:9px var(--mono); text-transform:uppercase; letter-spacing:.12em; }
+    h3 { margin:12px 0 11px; color:var(--ink); font-size:21px; letter-spacing:-.04em; }
+    .project-body p { color:#657279; font-size:12px; line-height:1.8; margin:0; }
+    .project-result { border-top:1px solid #e6e9e7; margin-top:20px; padding-top:17px; display:flex; align-items:center; gap:12px; color:#35452a; font-size:11px; font-weight:800; }
+    .project-result b { color:#718c32; font:10px var(--mono); }
+    .experience { background:var(--ink-2); color:white; }
+    .experience h2 { color:white; }
+    .experience .section-kicker { color:var(--accent); }
+    .experience .section-intro { color:#aab7bf; }
+    .timeline { border-top:1px solid var(--line); }
+    .role { display:grid; grid-template-columns:190px 1fr; gap:40px; padding:32px 0; border-bottom:1px solid var(--line); }
+    .role-date { color:var(--accent); font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; padding-top:6px; }
+    .role h3 { color:white; margin:0 0 7px; font-size:22px; }
+    .role-company { color:#b1bdc4; font-size:12px; margin-bottom:15px; }
+    .role p { max-width:760px; color:#aab7bf; font-size:12px; line-height:1.9; margin:0; }
+    .expertise { background:#e7eae7; }
+    .expertise-grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line-dark); border-left:1px solid var(--line-dark); }
+    .expertise-item { min-height:145px; padding:24px; border-right:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark); }
+    .expertise-item .num { color:#8b9b9f; font:10px var(--mono); }
+    .expertise-item h3 { font-size:15px; margin:22px 0 0; }
+    .notes { background:white; }
+    .notes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .note { border:1px solid #e1e6e3; padding:24px; min-height:205px; display:flex; flex-direction:column; }
+    .note .mono { color:#7b8a90; }
+    .note h3 { font-size:17px; line-height:1.35; margin:20px 0 12px; }
+    .note p { color:#68757b; font-size:11px; line-height:1.75; margin:0; }
+    .note .read { margin-top:auto; padding-top:22px; color:#6f8736; font:10px var(--mono); text-transform:uppercase; letter-spacing:.1em; }
+    .contact { background:var(--accent); padding:75px 0; }
+    .contact-inner { display:flex; justify-content:space-between; align-items:center; gap:35px; }
+    .contact h2 { max-width:650px; font-size:clamp(34px,4.6vw,55px); }
+    .contact p { color:#44532c; font-size:13px; line-height:1.8; max-width:510px; }
+    .contact .button { background:var(--ink); color:white; white-space:nowrap; }
+    footer { background:var(--ink); color:#aab5bc; padding:27px 0; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; font:9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .footer-links { display:flex; gap:22px; }
+    .footer-links a { color:#d4dce0; }
+    @media (max-width:800px) {
+      .nav-links { display:none; }
+      .hero-grid { grid-template-columns:1fr; gap:35px; padding-top:55px; }
+      .hero-visual { min-height:330px; }
+      .metric-grid { grid-template-columns:1fr 1fr; }
+      .metric:nth-child(2) { border-right:0; }
+      .metric:nth-child(3),.metric:nth-child(4) { border-top:1px solid rgba(17,24,32,.2); }
+      .metric:nth-child(3) { padding-left:0; }
+      .section-head { display:block; }
+      .section-intro { margin-top:20px; }
+      .role { grid-template-columns:1fr; gap:12px; }
+      .expertise-grid { grid-template-columns:1fr 1fr; }
+      .notes-grid { grid-template-columns:1fr; }
+      .contact-inner { display:block; }
+      .contact .button { margin-top:15px; }
+    }
+    @media (max-width:540px) {
+      .wrap { width:min(var(--max),calc(100% - 32px)); }
+      .nav { min-height:66px; }
+      .nav-cta { padding:9px 10px; font-size:9px; }
+      h1 { font-size:46px; }
+      .hero-grid { min-height:0; }
+      .hero-foot { font-size:8px; }
+      .metric { padding:20px 10px 20px 0; }
+      .metric:not(:first-child) { padding-left:14px; }
+      .metric:nth-child(3) { padding-left:0; }
+      .metric strong { font-size:27px; }
+      section { padding:72px 0; }
+      .project-grid { grid-template-columns:1fr; }
+      .project-image { height:205px; }
+      .expertise-grid { grid-template-columns:1fr 1fr; }
+      .expertise-item { padding:17px; min-height:125px; }
+      .expertise-item h3 { font-size:13px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Robert Cooper Engineering home">
+        <span class="brand-mark">RC</span><span>ROBERT COOPER <span style="color:#aab5bc;font-weight:500">/ ENGINEERING</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Selected Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#insights">Technical Notes</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get in touch ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="padding:0">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow mono">Engineering leadership / Product development</div>
+          <h1>Turning complex engineering into <span>real-world impact.</span></h1>
+          <p class="hero-copy">I lead the development, validation, and commercialization of engineered products. My work connects technical depth with practical execution — building capable teams, solving difficult product challenges, and delivering measurable business results.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Explore selected work <span>↘</span></a>
+            <a class="button button-ghost" href="resume.pdf" download>Download resume <span>↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Industrial engineering and product development environment">
+          <div class="visual-index">FIG. 01 / ENGINEERING IN PRACTICE</div>
+          <div class="visual-tag"><strong>From concept to commercialization</strong><span>DESIGN · VALIDATION · SCALE</span></div>
+        </div>
+      </div>
+      <div class="wrap hero-foot"><span>Mechanical engineering / Filtration technology / Product innovation</span><span>Florida, USA&nbsp;&nbsp; · &nbsp;&nbsp;Available for new opportunities</span></div>
+    </section>
+
+    <div class="metrics">
+      <div class="wrap metric-grid">
+        <div class="metric"><strong>13+</strong><span>Years of engineering experience</span></div>
+        <div class="metric"><strong>$40M</strong><span>Annual product sales supported*</span></div>
+        <div class="metric"><strong>&lt;2%</strong><span>Filter cost increase in HEPA upgrade*</span></div>
+        <div class="metric"><strong>2</strong><span>Flagship products upgraded*</span></div>
+      </div>
+    </div>
+
+    <section class="projects" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker mono">01 / Selected work</div><h2>Engineering outcomes<br>that move business forward.</h2></div>
+          <p class="section-intro">A selection of product and engineering initiatives spanning filtration performance, manufacturing capability, and product validation. Each case study is intended to show the challenge, the engineering approach, and the business result.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-image">
+              <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85" alt="Engineering team working in a product development laboratory" loading="lazy">
+              <span class="project-number">CASE 001 / FILTRATION</span>
+            </div>
+            <div class="project-body">
+              <div class="project-type">Product development / Performance engineering</div>
+              <h3>Advancing flagship air purification platforms to HEPA</h3>
+              <p>Led the filtration upgrade of two leading air purification products from MERV 16 to HEPA performance, balancing filtration requirements with airflow, product architecture, and cost targets.</p>
+              <div class="project-result"><b>RESULT</b> HEPA upgrade with less than 2% filter cost increase and equivalent CADR.</div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-image">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85" alt="Technical product development and engineering workbench" loading="lazy">
+              <span class="project-number">CASE 002 / MANUFACTURING</span>
+            </div>
+            <div class="project-body">
+              <div class="project-type">Manufacturing strategy / Process validation</div>
+              <h3>Transitioning filter production toward in-house capability</h3>
+              <p>Helped lead the transition from contract filter manufacturing to an internal manufacturing model, including process development, validation planning, and cross-functional execution.</p>
+              <div class="project-result"><b>FOCUS</b> Manufacturing readiness, process control, and validated production.</div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-image">
+              <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=85" alt="Engineering test equipment and laboratory instrumentation" loading="lazy">
+              <span class="project-number">CASE 003 / VALIDATION</span>
+            </div>
+            <div class="project-body">
+              <div class="project-type">Regulatory / Test engineering</div>
+              <h3>Building confidence through rigorous filtration validation</h3>
+              <p>Directed filter design and validation work, including performance testing and compliance activities supporting Class II medical-device product requirements and FDA 510(k) considerations.</p>
+              <div class="project-result"><b>FOCUS</b> Test strategy, evidence-based decisions, and regulatory readiness.</div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-image">
+              <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1200&q=85" alt="Engineers collaborating on technical product development" loading="lazy">
+              <span class="project-number">CASE 004 / LEADERSHIP</span>
+            </div>
+            <div class="project-body">
+              <div class="project-type">Engineering leadership / New product development</div>
+              <h3>Leading cross-functional teams through complex product launches</h3>
+              <p>Coordinated engineering priorities, supplier relationships, and development execution to keep new product programs moving through disruption and changing business conditions.</p>
+              <div class="project-result"><b>FOCUS</b> Team leadership, supplier alignment, schedule, and cost execution.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker mono">02 / Professional experience</div><h2>Technical depth.<br>Leadership in execution.</h2></div>
+          <p class="section-intro">Experience across filtration engineering, product development, and regulated product environments — with a focus on translating engineering work into products that perform in the market.</p>
+        </div>
+        <div class="timeline">
+          <div class="role">
+            <div class="role-date">Jul 2020 — Present</div>
+            <div>
+              <h3>Filtration Engineering Manager</h3>
+              <div class="role-company">Molekule, Inc. / Lakeland, Florida</div>
+              <p>Lead filter design and validation across product programs. Partner with executive leadership and cross-functional teams on product performance, regulatory requirements, supplier development, manufacturing strategy, and new product execution. Serve as a technical resource across engineering, commercial, and customer-facing functions.</p>
+            </div>
+          </div>
+          <div class="role">
+            <div class="role-date">Nov 2019 — Jul 2020</div>
+            <div>
+              <h3>Principal Engineer</h3>
+              <div class="role-company">Pall Corporation / Florida & United Kingdom</div>
+              <p>Contributed advanced engineering expertise within a global filtration technology organization, supporting technical problem-solving and product engineering initiatives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="expertise" id="expertise">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker mono">03 / Areas of expertise</div><h2>Where engineering<br>meets execution.</h2></div>
+          <p class="section-intro">A combination of technical specialization and organizational leadership, from early design decisions through validation, manufacturing, and commercial launch.</p>
+        </div>
+        <div class="expertise-grid">
+          <div class="expertise-item"><div class="num">01 / TECHNOLOGY</div><h3>Filtration & Materials Science</h3></div>
+          <div class="expertise-item"><div class="num">02 / PRODUCT</div><h3>Product Design & Development</h3></div>
+          <div class="expertise-item"><div class="num">03 / VALIDATION</div><h3>Test Engineering & Regulatory Compliance</h3></div>
+          <div class="expertise-item"><div class="num">04 / OPERATIONS</div><h3>Manufacturing & Process Validation</h3></div>
+          <div class="expertise-item"><div class="num">05 / LEADERSHIP</div><h3>Engineering Team Development</h3></div>
+          <div class="expertise-item"><div class="num">06 / BUSINESS</div><h3>Commercialization & Cross-functional Execution</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes" id="insights">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker mono">04 / Technical notes</div><h2>Ideas, methods &<br>engineering perspective.</h2></div>
+          <p class="section-intro">A space for concise technical articles, lessons learned, and engineering perspectives. Initial topics can be published as short field notes and expanded into deeper articles over time.</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note"><div class="mono">FILTRATION / TEST METHODS</div><h3>Understanding filtration efficiency beyond a single number</h3><p>How test methods, particle-size distributions, loading conditions, and application requirements shape real-world filter performance.</p><div class="read">Article coming soon ↗</div></article>
+          <article class="note"><div class="mono">PRODUCT / VALIDATION</div><h3>Designing validation plans that answer the right questions</h3><p>Connecting engineering requirements to meaningful test plans, measurable acceptance criteria, and decisions teams can act on.</p><div class="read">Article coming soon ↗</div></article>
+          <article class="note"><div class="mono">ENGINEERING / LEADERSHIP</div><h3>Moving from technical problem-solving to engineering leadership</h3><p>Building teams and systems that make technical excellence repeatable across product development and manufacturing.</p><div class="read">Article coming soon ↗</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="mono">05 / Contact</div>
+          <h2>Let's build something that matters.</h2>
+          <p>Interested in engineering leadership, product development, or solving challenging technical problems? I'd welcome a conversation.</p>
+        </div>
+        <a class="button" href="mailto:YOUR_EMAIL@example.com">Contact Robert ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Robert Cooper Engineering</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-SLUG/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="resume.pdf" download>Resume ↓</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
